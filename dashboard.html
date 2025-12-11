@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">Attendance</h2>
+
+    <ul>
+      <li onclick="showPage('home')">Dashboard</li>
+      <li onclick="showPage('addStudent')">Add Student</li>
+      <li onclick="showPage('studentsList')">Students List</li>
+      <li onclick="showPage('attendance')">Attendance</li>
+    </ul>
+
+    <button class="themeBtn" onclick="toggleTheme()">🌙</button>
+    <button class="logout" onclick="logout()">Logout</button>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- HOME -->
+    <section id="home" class="page">
+      <h1>Dashboard Overview</h1>
+
+      <div class="stats-container">
+
+        <div class="stat-card">
+          <h3>Total Students</h3>
+          <p id="stat_total">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Present Today</h3>
+          <p id="stat_present">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Absent Today</h3>
+          <p id="stat_absent">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Attendance %</h3>
+          <div class="circle">
+            <span id="stat_percent">0%</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ADD STUDENT -->
+    <section id="addStudent" class="page hidden">
+      <h1 id="addstd">Add New Student</h1>
+
+      <input id="st_name" type="text" placeholder="Student Name">
+      <input id="st_roll" type="number" placeholder="Roll Number">
+
+      <button onclick="addStudent()">Add Student</button>
+    </section>
+
+
+    <!-- STUDENTS LIST -->
+    <section id="studentsList" class="page hidden">
+      <h1 id="allstd">All Students</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+      </table>
+    </section>
+
+
+    <!-- ATTENDANCE -->
+    <section id="attendance" class="page hidden">
+      <h1 id="lasthead">Mark Attendance</h1>
+
+      <table id="attendanceTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>Present</th>
+            <th>Absent</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button onclick="saveAttendance()">Save Attendance</button>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
